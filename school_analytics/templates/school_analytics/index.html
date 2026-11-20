@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+</head>
+<body>
+<div class="container">
+    <div class="row">
+            <h1>Шкільні класи:</h1>
+        <div class="col-6">
+            <table>
+    <tr>
+    </tr>
+    {% for school_class in school_class_list %}
+        <tr>
+            <th>
+                <a href="{% url 'school_analytics:school_class_detail' pk=school_class.id %}">{{ school_class }}</a>
+            </th>
+
+        </tr>
+    {% endfor %}
+
+</table>
+        </div>
+    </div>
+</div>
+</body>
+</html>
