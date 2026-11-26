@@ -23,3 +23,8 @@ class SubjectAdmin(admin.ModelAdmin):
 @admin.register(Grade)
 class GradeAdmin(admin.ModelAdmin):
     pass
+
+@admin.register(TeachingAssignment)
+class TeachingAssignmentAdmin(admin.ModelAdmin):
+    list_display = ['teacher', 'subject']
+    list_filter = ['teacher', 'subject']

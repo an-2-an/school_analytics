@@ -1,6 +1,6 @@
 from django.db import models
 from django.core.validators import MinValueValidator, MaxValueValidator
-from django.contrib.auth.models import User
+from django.contrib.auth.models import User, Group
 
 
 class GradeLevel(models.Model):
@@ -36,7 +36,7 @@ class SchoolClass(models.Model):
 class Student(models.Model):
     last_name = models.CharField(max_length=50)
     first_name = models.CharField(max_length=50)
-    middle_name = models.CharField(max_length=50)
+    # middle_name = models.CharField(max_length=50)
 
     photo = models.ImageField(blank=True, upload_to='students')
     
@@ -71,6 +71,19 @@ class Subject(models.Model):
 
     def __str__(self):
         return f'{self.name}'
+    
+    
+class TeachingAssignment(models.Model):
+    teacher = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='teaching_assignments'
+    )
+    subject = models.ForeignKey(
+        Subject,
+        on_delete=models.CASCADE,
+        related_name='teaching_assignments'
+    )
 
 class Grade(models.Model):
     student = models.ForeignKey(Student, on_delete=models.PROTECT, related_name='grades')
