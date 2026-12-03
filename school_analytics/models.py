@@ -28,9 +28,12 @@ class SchoolClass(models.Model):
     def __str__(self):
         return f"{self.grade_level}-{self.letter}" 
     
+    
+    
     class Meta:
         verbose_name = 'School class'
         verbose_name_plural = 'School classes'
+        ordering = ['grade_level', 'letter']
 
 
 class Student(models.Model):

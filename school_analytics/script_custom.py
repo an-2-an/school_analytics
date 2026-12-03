@@ -717,3 +717,29 @@ def create_teaching_assignments():
             print(teacher, subject)
 
     print('Teaching assignments created successfully!')
+    
+    
+def add_random_grade():
+    student = Student.objects.order_by('?').first()
+    school_class = student.school_class
+    grade_level = school_class.grade_level
+    subjects = grade_level.subjects.order_by('?')
+    subject = subjects.first()
+    teachers = User.objects.filter(teaching_assignments__subject=subject).order_by('?')
+    teacher = teachers.first()
+    # print(student)
+    # print(school_class)
+    # print(grade_level)
+    # print(subjects)
+    # print(subject)
+    # print(teachers)
+    new_grade = Grade.objects.create(
+        student=student,
+        subject=subject,
+        value=randint(4, 12),
+        date=date.today(),
+        teacher=teacher,
+        type='classwork'
+    )
+    print(new_grade)
+    

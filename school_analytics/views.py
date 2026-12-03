@@ -1,17 +1,19 @@
 from .models import *
-from django.views.generic import ListView, DetailView
+from django.views.generic import ListView, DetailView, TemplateView
+from django.db.models import Avg, Count
 # from pyuca import Collator
 
-class SchoolListView(ListView):
+class IndexView(TemplateView):
     model = SchoolClass
     template_name = 'school_analytics/index.html'
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['school_class_list'] = SchoolClass.objects.order_by('letter')
+        context['school_class_list'] = SchoolClass.objects.annotate(
+            avg_grade_value=Avg('students__grades__value', default=0.0),
+            num_students=Count('students')
+        ).order_by('grade_level', 'letter')
         return context
-
-
 
 
 class SchoolClassDetailView(DetailView):
