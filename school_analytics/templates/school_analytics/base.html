@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="col-1">
+                <a href="{% url 'school_analytics:index' %}">
+                    <img src="{% static 'school_analytic/img/logo.png' %}" alt="home" class="w-75">
+                </a>
+            </div>
+        </div>
+        {% block main %}
+        {% endblock %}
+    </div>
+</body>
+</html>

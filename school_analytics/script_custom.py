@@ -727,12 +727,6 @@ def add_random_grade():
     subject = subjects.first()
     teachers = User.objects.filter(teaching_assignments__subject=subject).order_by('?')
     teacher = teachers.first()
-    # print(student)
-    # print(school_class)
-    # print(grade_level)
-    # print(subjects)
-    # print(subject)
-    # print(teachers)
     new_grade = Grade.objects.create(
         student=student,
         subject=subject,
@@ -742,4 +736,9 @@ def add_random_grade():
         type='classwork'
     )
     print(new_grade)
+
+
+def add_random_grades(n=100):
+    for i in range(n):
+        add_random_grade()
     

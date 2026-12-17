@@ -1,41 +1,38 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends 'school_analytics/base.html' %}
 
-<head>
-    <meta charset="UTF-8">
-    <title>Home</title>
-</head>
+{% block main %}
+<div class="row">
+    <h1>Шкільні класи:</h1>
+    <div class="col-6">
+        <table class="table">
+            <thead>
 
-<body>
-    <div class="container">
-        <div class="row">
-            <h1>Шкільні класи:</h1>
-            <div class="col-6">
-                <table>
-                    <tr>
-                        <th>шкільний клас</th>
-                        <th>кількість учнів</th>
-                        <th>середній бал</th>
-                    </tr>
-                    {% for school_class in school_class_list %}
-                    <tr>
-                        <td>
-                            <a href="{% url 'school_analytics:school_class_detail' pk=school_class.id %}">{{ school_class }}</a>
-                        </td>
+                <tr>
+                    <th>шкільний клас</th>
+                    <th>кількість учнів</th>
+                    <th>середній бал</th>
+                </tr>
+            </thead>
+            <tbody>
 
-                        <td>
-                            <code>{{ school_class.num_students }}</code>
-                        </td>
-                        <td>
-                            <code>{{ school_class.avg_grade_value }}</code>
-                        </td>
+                {% for school_class in school_class_list %}
+                <tr>
+                    <td>
+                        <a href="{% url 'school_analytics:school_class_detail' pk=school_class.id %}">{{ school_class }}</a>
+                    </td>
 
-                    </tr>
-                    {% endfor %}
-                </table>
-            </div>
-        </div>
+                    <td>
+                        <code>{{ school_class.num_students }}</code>
+                    </td>
+                    <td>
+                        <code>{{ school_class.avg_grade_value|floatformat:1 }}</code>
+                    </td>
+
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
     </div>
-</body>
+</div>
 
-</html>
+{% endblock %}

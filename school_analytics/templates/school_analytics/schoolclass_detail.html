@@ -1,20 +1,26 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>{{ object }}</title>
-</head>
-<body>
-<div class="container">
-    <div class="row">
-        <div class="col-3">
-        <h1>{{ object }}</h1>
-            {% for student in object.students.all %}
-                <p>{{ student }}</p>
-            {% endfor %}
-        </div>
+{% extends 'school_analytics/base.html' %}
+
+{% block main %}
+
+
+
+<div class="row">
+    <div class="col-3">
+        <p class="h3">{{ object }} клас</p>
+    </div>
+    <div class="col-3">
+        <p class="h4">{{ avg_grade_value|floatformat:3 }}</p>
     </div>
 </div>
+{% for student in students %}
+<div class="row">
+    <div class="col-3">
+        <p>{{ student }}</p>
+    </div>
+    <div class="col-3">
+        <p>{{ student.avg_grade_value|floatformat:1 }}</p>
+    </div>
+</div>
+{% endfor %}
 
-</body>
-</html>
+{% endblock %}
